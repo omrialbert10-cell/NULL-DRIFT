@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b1e2hycld4ttb"]
+
+[ext_resource type="Script" uid="uid://6wlm4rkgl5ep" path="res://scripts/death_zone.gd" id="1_orvjg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13qdw"]
+albedo_color = Color(0.5686275, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+
+[node name="death_zone" type="Area3D" unique_id=1860069884]
+script = ExtResource("1_orvjg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=923142086]
+shape = SubResource("BoxShape3D_xrivr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1026921995]
+material_override = SubResource("StandardMaterial3D_13qdw")
+mesh = SubResource("BoxMesh_xrivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

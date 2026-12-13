@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://dnsstogboo0eo"]
+
+[ext_resource type="PackedScene" uid="uid://ux0gxp5580of" path="res://scenes/player.tscn" id="1_02w4s"]
+[ext_resource type="Shader" uid="uid://bbwp8y7oj7f8b" path="res://resources/shaders/sky_shader.gdshader" id="1_s1j21"]
+[ext_resource type="PackedScene" uid="uid://cda0opk27m4vs" path="res://scenes/UI.tscn" id="1_t275y"]
+[ext_resource type="Material" uid="uid://bwldyhg55jryd" path="res://resources/materials/floor_shader_material.tres" id="4_f5jb5"]
+[ext_resource type="PackedScene" uid="uid://dge08n5jojad7" path="res://scenes/booster.tscn" id="5_f5jb5"]
+[ext_resource type="PackedScene" uid="uid://mb0op15aqlqk" path="res://scenes/finish_zone.tscn" id="6_frjko"]
+[ext_resource type="PackedScene" uid="uid://b1e2hycld4ttb" path="res://scenes/death_zone.tscn" id="7_f7rt6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sru4k"]
+shader = ExtResource("1_s1j21")
+shader_parameter/color1 = Color(0.8569103, 0.4854712, 0.5078007, 1)
+shader_parameter/color2 = Color(0.8224233, 0.67773175, 0.07741123, 1)
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/speed_ratio = 0.0
+shader_parameter/noise_scale = 3.0
+shader_parameter/flow_speed = 1.0
+shader_parameter/steps = 3.0
+shader_parameter/outline_thickness = 0.06
+shader_parameter/sky_phase = 0.0
+
+[sub_resource type="Sky" id="Sky_s1j21"]
+sky_material = SubResource("ShaderMaterial_sru4k")
+
+[sub_resource type="Environment" id="Environment_sru4k"]
+background_mode = 2
+sky = SubResource("Sky_s1j21")
+
+[node name="Level3" type="Node3D" unique_id=1352724183]
+
+[node name="UI" parent="." unique_id=317930301 instance=ExtResource("1_t275y")]
+
+[node name="Label" parent="UI" index="0" unique_id=482279165]
+time_left = 8.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=583797119]
+environment = SubResource("Environment_sru4k")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2083031047]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=581646076 node_paths=PackedStringArray("world_environment", "level_timer") instance=ExtResource("1_02w4s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09044361, 2.1008468, -0.18516088)
+world_environment = NodePath("../WorldEnvironment")
+level_timer = NodePath("../UI/Label")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2014183989]
+material_override = ExtResource("4_f5jb5")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=46266009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.080337524, 0, -168.89713)
+size = Vector3(15.966034, 1, 283.3706)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=440716785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.067871094, 0, -11.324216)
+size = Vector3(9.106445, 1, 31.786695)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1022352111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0546875, 8.868622, -40.37243)
+size = Vector3(16.011719, 18.737244, 6.8305626)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=276820308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07434082, 8.868622, -76.64106)
+size = Vector3(15.99292, 18.737244, 6.8305626)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D" unique_id=403675566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07434082, 8.868622, -113.453705)
+size = Vector3(15.99292, 18.737244, 6.8305626)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D" unique_id=733791250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07434082, 8.868622, -187.18233)
+size = Vector3(15.99292, 18.737244, 6.8305626)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGCombiner3D" unique_id=919862354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.206707, 0.30906677, -190.96555)
+size = Vector3(11.919373, 1.6181335, 32.03589)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGCombiner3D" unique_id=70038986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.89236, 2.36405, -190.96555)
+size = Vector3(2.5480652, 2.639267, 32.03589)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="CSGCombiner3D" unique_id=797034697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.903423, 4.3923883, -190.96555)
+size = Vector3(1.2185192, 1.827568, 32.03589)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGCombiner3D" unique_id=330308826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.500805, 2.36405, -192.12048)
+size = Vector3(2.5480652, 2.639267, 20.276917)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1223978399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.511868, 4.3923883, -192.13286)
+size = Vector3(1.2185192, 1.827568, 20.270187)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="CSGCombiner3D" unique_id=891310071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.19534, 0.30906677, -260.55545)
+size = Vector3(11.919373, 1.6181335, 32.03589)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1520065515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.880993, 2.36405, -260.55545)
+size = Vector3(2.5480652, 2.639267, 32.03589)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="CSGCombiner3D" unique_id=745672532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.892056, 4.3923883, -260.55545)
+size = Vector3(1.2185192, 1.827568, 32.03589)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="CSGCombiner3D" unique_id=490515123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.489437, 2.36405, -259.96594)
+size = Vector3(2.5480652, 2.639267, 19.146057)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1762603295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5005, 4.3923883, -259.96088)
+size = Vector3(1.2185192, 1.827568, 19.12468)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1692036909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013336182, 5.3193464, -113.453705)
+operation = 2
+size = Vector3(9.092834, 7.8256683, 6.8305626)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1347280410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95919, 3.5745442, -76.64106)
+operation = 2
+size = Vector3(4.7165527, 6.2018332, 6.8305626)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1358628416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1710663, 3.5745442, -76.64106)
+operation = 2
+size = Vector3(4.380493, 6.2018332, 6.8305626)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=962280242]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.009104252, 13.865153, -76.64106)
+operation = 2
+size = Vector3(4.380493, 4.382655, 6.8305626)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=950318586]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.009104252, 13.865153, -113.41542)
+operation = 2
+size = Vector3(4.380493, 4.382655, 6.9093)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D" unique_id=789651846]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.009104252, 13.865153, -187.17574)
+operation = 2
+size = Vector3(4.380493, 4.382655, 6.9093)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1532252938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07434082, 8.868622, -249.59697)
+size = Vector3(15.99292, 18.737244, 6.8305626)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="CSGCombiner3D" unique_id=677767553]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.009104252, 13.865153, -226.00087)
+operation = 2
+size = Vector3(4.380493, 4.382655, 6.9093)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1410590551]
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0.009104252, 13.865153, -40.35913)
+operation = 2
+size = Vector3(4.380493, 4.382655, 7.072386)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=19867016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2401886, 4.6306496, -40.37243)
+operation = 2
+size = Vector3(8.525421, 8.227898, 6.8305626)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1018473251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053955078, 1.7045937, 3.602974)
+size = Vector3(6.2871094, 2.3875809, 1.8992767)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1025087114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9050293, 1.6737671, -11.320419)
+size = Vector3(1.4321289, 2.4520264, 31.746063)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=538337505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7763405, 1.6737671, -11.320419)
+size = Vector3(1.4321289, 2.4520264, 31.746063)
+
+[node name="Booster" parent="." unique_id=1395035250 instance=ExtResource("5_f5jb5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0796653, 0.65000045, -0.25814795)
+
+[node name="Booster2" parent="." unique_id=433962853 instance=ExtResource("5_f5jb5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.65, -6.25)
+
+[node name="Booster3" parent="." unique_id=1299292476 instance=ExtResource("5_f5jb5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.65, -12.5)
+
+[node name="Booster4" parent="." unique_id=1822390572 instance=ExtResource("5_f5jb5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.65, -18.75)
+
+[node name="death_zone" parent="." unique_id=1860069884 node_paths=PackedStringArray("level_timer") instance=ExtResource("7_f7rt6")]
+transform = Transform3D(325.07135, 0, 0, 0, 1, 0, 0, 0, 630.9166, 0.6939564, -11.428587, -137.6091)
+visible = false
+level_timer = NodePath("../UI/Label")
+
+[node name="finish_zone" parent="." unique_id=1055387893 instance=ExtResource("6_frjko")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16292286, 3, -300.11243)
+next_level_path = "uid://1euwiu0gqd3x"
+
+[editable path="UI"]

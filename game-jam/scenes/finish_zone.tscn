@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://mb0op15aqlqk"]
+
+[ext_resource type="Material" uid="uid://duv2hrk73idpx" path="res://resources/materials/finish_line_shader_material.tres" id="1_6inou"]
+[ext_resource type="Script" uid="uid://c3ocaspxueel1" path="res://scripts/finish_zone.gd" id="1_w70np"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+size = Vector3(4.9544373, 4.9802856, 4.9396667)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+size = Vector3(5, 5, 5)
+
+[node name="finish_zone" type="Area3D" unique_id=1055387893]
+script = ExtResource("1_w70np")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1066639126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019821167, -0.026947021, 0.027664185)
+shape = SubResource("BoxShape3D_xrivr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1112829013]
+material_override = ExtResource("1_6inou")
+transparency = 0.75
+mesh = SubResource("BoxMesh_xrivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

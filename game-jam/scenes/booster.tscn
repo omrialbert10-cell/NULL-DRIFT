@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dge08n5jojad7"]
+
+[ext_resource type="Script" uid="uid://d4jm0bjvirerq" path="res://scripts/booster.gd" id="1_uqn0s"]
+[ext_resource type="Shader" uid="uid://chpo8d7s7gewf" path="res://resources/shaders/boost_pad.gdshader" id="2_20rk2"]
+[ext_resource type="Texture2D" uid="uid://ix8iqdb01lrp" path="res://resources/texs/arrows.png" id="2_e6guy"]
+[ext_resource type="AudioStream" uid="uid://dbnbcfs72eqyn" path="res://sounds/SFX/boost_pad.wav" id="4_ce8mq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl37s"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.04
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lelt7"]
+render_priority = 0
+next_pass = SubResource("StandardMaterial3D_jl37s")
+shader = ExtResource("2_20rk2")
+shader_parameter/arrow_tex = ExtResource("2_e6guy")
+shader_parameter/scroll_speed = Vector2(0, -2)
+shader_parameter/uv_scale = Vector2(1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrivr"]
+size = Vector3(2.3, 0.3, 3)
+
+[node name="Booster" type="Area3D" unique_id=1395035250]
+script = ExtResource("1_uqn0s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1029721713]
+transform = Transform3D(1.3467581, 0, 0, 0, 0.32211387, 0, 0, 0, 2.501327, 0, 0, 0)
+shape = SubResource("BoxShape3D_xrivr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=31138099]
+material_override = SubResource("ShaderMaterial_lelt7")
+mesh = SubResource("BoxMesh_xrivr")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=635306069]
+stream = ExtResource("4_ce8mq")
+volume_db = -25.0
+pitch_scale = 0.7
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

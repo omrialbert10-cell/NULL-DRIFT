@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dm6drnhl37to4"]
+
+[ext_resource type="Script" uid="uid://cr2777dxw2nwo" path="res://scripts/transition.gd" id="1_f0i4t"]
+[ext_resource type="Shader" uid="uid://b0fk8lfaxwvam" path="res://resources/shaders/transition.gdshader" id="1_rerct"]
+[ext_resource type="AudioStream" uid="uid://cvf6nvo620ng3" path="res://sounds/SFX/iris.wav" id="3_px735"]
+[ext_resource type="AudioStream" uid="uid://em5ynh8rekw0" path="res://sounds/main_theme.wav" id="4_xmi56"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrivr"]
+shader = ExtResource("1_rerct")
+shader_parameter/radius = 1.5
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[node name="Transition" type="CanvasLayer" unique_id=1985960083]
+process_mode = 3
+layer = 100
+script = ExtResource("1_f0i4t")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=177938823]
+material = SubResource("ShaderMaterial_xrivr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="iris_sound" type="AudioStreamPlayer" parent="." unique_id=750252418]
+stream = ExtResource("3_px735")
+volume_db = -17.495
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=195549346]
+stream = ExtResource("4_xmi56")
+volume_db = -8.748
+pitch_scale = 0.85

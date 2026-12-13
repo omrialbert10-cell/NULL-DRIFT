@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://drls2i7qvu8ra"]
+
+[ext_resource type="Shader" uid="uid://bbwp8y7oj7f8b" path="res://resources/shaders/sky_shader.gdshader" id="1_ub0e1"]
+[ext_resource type="PackedScene" uid="uid://ux0gxp5580of" path="res://scenes/player.tscn" id="2_1r3rq"]
+[ext_resource type="Material" uid="uid://bwldyhg55jryd" path="res://resources/materials/floor_shader_material.tres" id="3_1r3rq"]
+[ext_resource type="FontFile" uid="uid://bpmn2mhrl6bot" path="res://resources/fonts/Orbitron-Bold.ttf" id="4_u4f7j"]
+[ext_resource type="PackedScene" uid="uid://mb0op15aqlqk" path="res://scenes/finish_zone.tscn" id="5_1wklo"]
+[ext_resource type="PackedScene" uid="uid://b1e2hycld4ttb" path="res://scenes/death_zone.tscn" id="6_7ac3l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4f7j"]
+shader = ExtResource("1_ub0e1")
+shader_parameter/color1 = Color(0.7528814, 0.5851506, 0.91567755, 1)
+shader_parameter/color2 = Color(0.27019763, 0.48841476, 0.9501558, 1)
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/speed_ratio = 0.0
+shader_parameter/noise_scale = 3.0
+shader_parameter/flow_speed = 1.0
+shader_parameter/steps = 3.0
+shader_parameter/outline_thickness = 0.06
+shader_parameter/sky_phase = 0.0
+
+[sub_resource type="Sky" id="Sky_1wklo"]
+sky_material = SubResource("ShaderMaterial_u4f7j")
+
+[sub_resource type="Environment" id="Environment_7ac3l"]
+background_mode = 2
+sky = SubResource("Sky_1wklo")
+
+[node name="Tutorial" type="Node3D" unique_id=1509468956]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=787691919]
+environment = SubResource("Environment_7ac3l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1119437102]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=581646076 node_paths=PackedStringArray("world_environment") instance=ExtResource("2_1r3rq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.098486185, 15.312441, -0.23332596)
+world_environment = NodePath("../WorldEnvironment")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=129255388]
+material_override = ExtResource("3_1r3rq")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1260527385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 0, -15.630539)
+size = Vector3(21.850273, 1, 43.506927)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1486946658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 0, -66.72214)
+size = Vector3(21.850273, 1, 32.575706)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2114242813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 0, -139.62755)
+size = Vector3(21.850273, 1, 64.663086)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1983931489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 1.3274355, -131.17265)
+size = Vector3(21.850273, 1.9467163, 14.082287)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D" unique_id=951632064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.372034, 4.844942, -131.17265)
+size = Vector3(2.6160545, 5.0115356, 14.082287)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGCombiner3D" unique_id=499976738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.889128, 4.781642, -131.22472)
+size = Vector3(2.6160545, 5.0115356, 13.978155)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1909675236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.889128, 6.1310625, -145.13766)
+size = Vector3(2.6160545, 5.0115356, 14.082287)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2144112258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.359514, 6.1180725, -145.13766)
+size = Vector3(2.6160545, 5.0115356, 14.082287)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1288974486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.359514, 7.8936024, -159.19221)
+size = Vector3(2.6160545, 5.0115356, 14.082287)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="CSGCombiner3D" unique_id=294687507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.868087, 7.833127, -159.10841)
+size = Vector3(2.6160545, 5.0115356, 13.914679)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D" unique_id=328579638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 1.983243, -145.16678)
+size = Vector3(21.850273, 3.2583313, 14.082287)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1439059946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 2.8298807, -159.22943)
+size = Vector3(21.850273, 4.9516068, 14.082287)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="CSGCombiner3D" unique_id=696576185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 3.5897417, -177.68826)
+size = Vector3(21.850273, 6.4713287, 23.131964)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1098409478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.488651, 3.1087508, -66.73044)
+size = Vector3(3.36312, 5.2910156, 32.592308)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1121938994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.981316, 3.1087508, -66.674034)
+size = Vector3(3.36312, 5.2910156, 32.479504)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1256579121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24507523, 2.6000001, 6.52956)
+size = Vector3(21.850273, 6.2000003, 1.0547485)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1832750427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35607624, 9.030344, 0.038337708)
+size = Vector3(11.465498, 17.407654, 10.11235)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="CSGCombiner3D" unique_id=187262677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14124203, 11.866425, -0.5120139)
+operation = 2
+size = Vector3(8.603741, 10.899455, 8.457858)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="CSGCombiner3D" unique_id=705171586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14124203, 4.237089, -1.1507235)
+operation = 2
+size = Vector3(8.603741, 6.0596523, 9.735277)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=861983304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01789093, 1.7841425, 0.06922722)
+size = Vector3(6.9261684, 1, 6.981701)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=206021417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.192995, 3.0760744, -8.05011)
+size = Vector3(3.9544334, 5.2000003, 28.34607)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1342169824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.192995, 1.3029298, -26.406733)
+size = Vector3(3.9544334, 1.6537111, 8.419037)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1348266038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.422143, 2.9523726, -26.406733)
+size = Vector3(1.5253515, 1.6537111, 8.419037)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=722888529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.687555, 1.3029298, -26.406733)
+size = Vector3(3.9544334, 1.6537111, 8.419037)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1468302721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.904438, 2.9523726, -26.406733)
+size = Vector3(1.5253515, 1.6537111, 8.419037)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1496095156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.703318, 3.0760744, -8.05011)
+size = Vector3(3.9544334, 5.2000003, 28.34607)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1248119905]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1312152505]
+offset_left = 48.0
+offset_top = 53.0
+offset_right = 233.0
+offset_bottom = 383.0
+scale = Vector2(1.0799996, 1.5539227)
+color = Color(0, 0, 0, 0.27058825)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1625824169]
+offset_left = 57.0
+offset_top = 55.0
+offset_right = 217.0
+offset_bottom = 425.0
+theme_override_fonts/font = ExtResource("4_u4f7j")
+theme_override_font_sizes/font_size = 22
+text = "move: WASD
+
+jump: SPACE
+
+HOLD TO 
+JUMP HIGHER
+
+dash: SHIFT
+
+restart: R
+
+pause: ESC
+
+chain dashes
+to gain speed"
+
+[node name="finish_zone" parent="." unique_id=1055387893 instance=ExtResource("5_1wklo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28980255, 9.401173, -177.90224)
+next_level_path = "uid://b3quw4nn82j7s"
+
+[node name="death_zone" parent="." unique_id=1860069884 instance=ExtResource("6_7ac3l")]
+transform = Transform3D(292.96017, 0, 0, 0, 1.0085019, 0, 0, 0, 401.66168, -0.69117355, -18.54285, -96.02066)
+visible = false

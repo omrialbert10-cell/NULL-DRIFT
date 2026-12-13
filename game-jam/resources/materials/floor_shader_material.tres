@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bwldyhg55jryd"]
+
+[ext_resource type="Shader" uid="uid://bs0dcynk3kgo2" path="res://resources/shaders/floor_shader.gdshader" id="1_huux2"]
+[ext_resource type="Texture2D" uid="uid://bbh1nidol4ir" path="res://resources/texs/brick_tex.png" id="2_qkupw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl37s"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.04
+
+[resource]
+render_priority = 0
+next_pass = SubResource("StandardMaterial3D_jl37s")
+shader = ExtResource("1_huux2")
+shader_parameter/brick_tex = ExtResource("2_qkupw")
+shader_parameter/brick_scale = 0.5

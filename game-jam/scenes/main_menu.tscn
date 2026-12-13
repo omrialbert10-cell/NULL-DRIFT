@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://dx831nfb0oent"]
+
+[ext_resource type="Script" uid="uid://cvxwlw66h1di5" path="res://scripts/menu_sky_rotation.gd" id="1_ekxnf"]
+[ext_resource type="Shader" uid="uid://bbwp8y7oj7f8b" path="res://resources/shaders/sky_shader.gdshader" id="1_l6cm7"]
+[ext_resource type="Material" uid="uid://bwldyhg55jryd" path="res://resources/materials/floor_shader_material.tres" id="3_bqqt6"]
+[ext_resource type="PackedScene" uid="uid://dge08n5jojad7" path="res://scenes/booster.tscn" id="4_wu84c"]
+[ext_resource type="PackedScene" uid="uid://mb0op15aqlqk" path="res://scenes/finish_zone.tscn" id="5_8ln24"]
+[ext_resource type="FontFile" uid="uid://bpmn2mhrl6bot" path="res://resources/fonts/Orbitron-Bold.ttf" id="6_rtw2f"]
+[ext_resource type="AudioStream" uid="uid://b1daocjrvces" path="res://sounds/menu.wav" id="8_jk1qb"]
+[ext_resource type="FontFile" uid="uid://dqi6r4uoh6nhl" path="res://resources/fonts/Orbitron-ExtraBold.ttf" id="8_tbmy8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxnf"]
+shader = ExtResource("1_l6cm7")
+shader_parameter/color1 = Color(0.036593333, 0.10296058, 0.12509173, 1)
+shader_parameter/color2 = Color(0.24100581, 0.38901135, 0.3991138, 1)
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/speed_ratio = 0.0
+shader_parameter/noise_scale = 3.0
+shader_parameter/flow_speed = 1.225
+shader_parameter/steps = 3.0
+shader_parameter/outline_thickness = 0.06
+shader_parameter/sky_phase = 0.0
+
+[sub_resource type="Sky" id="Sky_ekxnf"]
+sky_material = SubResource("ShaderMaterial_ekxnf")
+
+[sub_resource type="Environment" id="Environment_bqqt6"]
+background_mode = 2
+sky = SubResource("Sky_ekxnf")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.078431375, 0.07058824, 0.16078432, 0.58431375)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94738334, 0.916088, 0.8818294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 0.58431375)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9490196, 0.9137255, 0.89411765, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa1go"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14017513, 0.046425, 0.10683929, 0.58431375)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MainMenu" type="Node3D" unique_id=1573799435 node_paths=PackedStringArray("world_environment")]
+script = ExtResource("1_ekxnf")
+world_environment = NodePath("WorldEnvironment")
+tut_level_path = "uid://drls2i7qvu8ra"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2128641071]
+environment = SubResource("Environment_bqqt6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2120264375]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=254131991]
+transform = Transform3D(0.5376804, 0.008976287, -0.843101, 0.029023565, 0.99915373, 0.02914727, 0.8426491, -0.040141713, 0.5369648, -69.70553, 16.10419, -1.8920679)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=825712394]
+material_override = ExtResource("3_bqqt6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1498700842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44563484, 0.24975586, -32.006393)
+size = Vector3(9.827676, 1.4995117, 43.855118)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2094349662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3875048, 0.24975586, -51.932495)
+operation = 2
+size = Vector3(4.1613965, 1.4995117, 4.1886683)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=907730666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7559391, 0.24975586, -52.946518)
+operation = 2
+size = Vector3(2.5059912, 1.4995117, 2.446786)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1047243865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56052876, -30.295124, -19.441051)
+size = Vector3(6.2743626, 59.59021, 4.7014837)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1720012004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56052876, -30.295124, -40.05602)
+size = Vector3(6.2743626, 59.59021, 4.7014837)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=21127511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3750534, 1.6942272, -27.706833)
+size = Vector3(2.1862988, 1.4995117, 35.255997)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=16110809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.281666, 1.6942272, -27.811325)
+size = Vector3(2.1862988, 1.4995117, 35.46498)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=25435922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.767422, 1.7713718, -98.2633)
+size = Vector3(9.827676, 1.4995117, 40.058865)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1878893332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9467335, 3.2158432, -98.248055)
+size = Vector3(2.1862988, 1.4995117, 40.028355)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1867338551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.603453, 3.2158432, -98.25271)
+size = Vector3(2.1862988, 1.4995117, 40.037666)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2107322495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.696259, 4.4902344, -98.25271)
+size = Vector3(0.9102222, 1.4995117, 40.037666)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1947893443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9949017, 4.4902344, -98.25271)
+size = Vector3(0.9102222, 1.4995117, 40.037666)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1795069279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22417307, 0, 9.753666)
+radius = 14.418945
+sides = 16
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=2136902545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060129166, 0, -155.66286)
+radius = 14.418945
+sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1930619109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.737251, 0, -74.78717)
+radius = 6.8085938
+sides = 16
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=621712374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7373085, 0, -115.53637)
+radius = 6.8085938
+sides = 16
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=511238616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060129166, 1.9865704, -155.66286)
+radius = 9.575684
+sides = 16
+
+[node name="Booster" parent="." unique_id=1395035250 instance=ExtResource("4_wu84c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14724636, 1.1256874, 9.67555)
+
+[node name="finish_zone" parent="." unique_id=1055387893 instance=ExtResource("5_8ln24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3436613, 5.2630672, -155.08725)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378987106]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=848005547]
+offset_left = 51.0
+offset_top = 398.0
+offset_right = 244.0
+offset_bottom = 473.0
+theme_override_fonts/font = ExtResource("6_rtw2f")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oa1go")
+text = "PLAY"
+
+[node name="Button2" type="Button" parent="CanvasLayer" unique_id=1308904875]
+offset_left = 51.0
+offset_top = 522.0
+offset_right = 244.0
+offset_bottom = 597.0
+theme_override_fonts/font = ExtResource("6_rtw2f")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_oa1go")
+text = "QUIT
+"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1221048045]
+offset_left = 58.0
+offset_top = 53.0
+offset_right = 265.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0.8619818, 0.9770445, 0.95370513, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.09019608, 0.101960786, 1)
+theme_override_constants/line_spacing = -9
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 13
+theme_override_fonts/font = ExtResource("8_tbmy8")
+theme_override_font_sizes/font_size = 48
+text = "NULL 
+ DRIFT"
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=26851819]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -465.0
+offset_top = -598.0
+offset_right = 117.0
+offset_bottom = -337.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("8_tbmy8")
+theme_override_font_sizes/font_size = 38
+text = "warning: 
+the game contains 
+colorul, fast moving
+images"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=432168672]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -475.0
+offset_top = -602.0
+offset_right = -28.0
+offset_bottom = -338.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0, 0, 0, 0.22745098)
+
+[node name="menu" type="AudioStreamPlayer" parent="." unique_id=254860352]
+stream = ExtResource("8_jk1qb")
+volume_db = -22.355
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_button_2_pressed"]

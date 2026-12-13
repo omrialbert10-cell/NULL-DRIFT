@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://djhpgv7mh8dtu"]
+
+[ext_resource type="Script" uid="uid://cpbpjupwmid3e" path="res://scripts/theme_player.gd" id="1_aiqwm"]
+[ext_resource type="AudioStream" uid="uid://em5ynh8rekw0" path="res://sounds/main_theme.wav" id="2_1sdo4"]
+
+[node name="ThemePlayer" type="Node2D" unique_id=556732148]
+script = ExtResource("1_aiqwm")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1979540743]
+process_mode = 3
+stream = ExtResource("2_1sdo4")
+volume_db = -20.0
+pitch_scale = 0.98

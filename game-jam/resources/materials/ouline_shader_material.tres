@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://brpptd8e3t6dw"]
+
+[ext_resource type="Texture2D" uid="uid://bbh1nidol4ir" path="res://resources/texs/brick_tex.png" id="1_cvp8c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl37s"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.04
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_jl37s")
+albedo_color = Color(0.7539839, 0.75398386, 0.75398386, 1)
+albedo_texture = ExtResource("1_cvp8c")
+uv1_scale = Vector3(4.06, 4.06, 4.06)

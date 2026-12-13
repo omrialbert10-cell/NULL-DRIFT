@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://duns8i56lb0rv"]
+
+[ext_resource type="Script" uid="uid://cvxwlw66h1di5" path="res://scripts/menu_sky_rotation.gd" id="1_pw3mb"]
+[ext_resource type="Shader" uid="uid://bbwp8y7oj7f8b" path="res://resources/shaders/sky_shader.gdshader" id="2_52dqq"]
+[ext_resource type="FontFile" uid="uid://dqi6r4uoh6nhl" path="res://resources/fonts/Orbitron-ExtraBold.ttf" id="7_av44q"]
+[ext_resource type="AudioStream" uid="uid://b1daocjrvces" path="res://sounds/menu.wav" id="8_ij1t6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekxnf"]
+shader = ExtResource("2_52dqq")
+shader_parameter/color1 = Color(0.036593333, 0.10296058, 0.12509173, 1)
+shader_parameter/color2 = Color(0.24100581, 0.38901135, 0.3991138, 1)
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/speed_ratio = 0.0
+shader_parameter/noise_scale = 3.0
+shader_parameter/flow_speed = 1.225
+shader_parameter/steps = 3.0
+shader_parameter/outline_thickness = 0.06
+shader_parameter/sky_phase = 0.0
+
+[sub_resource type="Sky" id="Sky_ekxnf"]
+sky_material = SubResource("ShaderMaterial_ekxnf")
+
+[sub_resource type="Environment" id="Environment_bqqt6"]
+background_mode = 2
+sky = SubResource("Sky_ekxnf")
+
+[node name="MainMenu" type="Node3D" unique_id=1573799435 node_paths=PackedStringArray("world_environment")]
+script = ExtResource("1_pw3mb")
+world_environment = NodePath("WorldEnvironment")
+tut_level_path = "uid://drls2i7qvu8ra"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2128641071]
+environment = SubResource("Environment_bqqt6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2120264375]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=254131991]
+transform = Transform3D(0.5376804, 0.008976287, -0.843101, 0.029023565, 0.99915373, 0.02914727, 0.8426491, -0.040141713, 0.5369648, -69.70553, 16.10419, -1.8920679)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378987106]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1221048045]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -103.5
+offset_top = -62.5
+offset_right = 103.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8619818, 0.9770445, 0.95370513, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.05882353, 0.09019608, 0.101960786, 1)
+theme_override_constants/line_spacing = -9
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 13
+theme_override_fonts/font = ExtResource("7_av44q")
+theme_override_font_sizes/font_size = 48
+text = "NULL 
+ DRIFT"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=686271751]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.559
+anchor_bottom = 0.531
+offset_left = -156.0
+offset_top = -82.0
+offset_right = 68.03198
+offset_bottom = 58.911987
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.1882353)
+
+[node name="menu" type="AudioStreamPlayer" parent="." unique_id=254860352]
+stream = ExtResource("8_ij1t6")
+volume_db = -22.355
